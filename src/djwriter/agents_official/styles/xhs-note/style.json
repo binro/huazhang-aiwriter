@@ -1,0 +1,18 @@
+{
+  "id": "xhs_note",
+  "name": "小红书种草体",
+  "version": "1.0",
+  "phase": 1,
+  "enabled": true,
+  "channels": [
+    "xiaohongshu",
+    "smzdm"
+  ],
+  "word_range": [
+    400,
+    900
+  ],
+  "title_formula": "20 字以内，制造好奇或利益点，emoji ≤ 2 个，核心关键词放最前",
+  "deai_level": "strong",
+  "deai_protect": []
+}

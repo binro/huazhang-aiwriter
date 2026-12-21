@@ -1,0 +1,17 @@
+{
+  "style_id": "wechat_deep",
+  "cover": 1,
+  "inline_range": [
+    3,
+    5
+  ],
+  "source_priority": [
+    "ai_generate",
+    "library"
+  ],
+  "ai_generate_allowed": true,
+  "prompt_template": "cover_generic",
+  "notes": [
+    "封面需叠加标题文字，本地渲染（Pillow），不让文生图模型生成文字"
+  ]
+}

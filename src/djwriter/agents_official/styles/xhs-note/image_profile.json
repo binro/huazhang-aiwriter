@@ -1,0 +1,21 @@
+{
+  "style_id": "xhs_note",
+  "cover": 1,
+  "inline_range": [
+    4,
+    9
+  ],
+  "inline_count_includes_cover": true,
+  "source_priority": [
+    "library",
+    "ai_generate"
+  ],
+  "ai_generate_allowed": true,
+  "prompt_template": "xhs_vertical",
+  "ratio": "3:4",
+  "notes": [
+    "全篇统一 3:4 一种比例",
+    "首图决定点击率，封面大字本地叠加（≤10 字、≥40pt）",
+    "上下各留 10% 安全区"
+  ]
+}

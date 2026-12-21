@@ -1,0 +1,18 @@
+{
+  "id": "wechat_deep",
+  "name": "公众号深度长文体",
+  "version": "1.0",
+  "phase": 1,
+  "enabled": true,
+  "channels": [
+    "wechat",
+    "toutiao"
+  ],
+  "word_range": [
+    1800,
+    3500
+  ],
+  "title_formula": "具体细节/数字 + 冲突或悬念",
+  "deai_level": "medium",
+  "deai_protect": []
+}

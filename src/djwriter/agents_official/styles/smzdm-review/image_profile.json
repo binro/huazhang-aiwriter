@@ -1,0 +1,19 @@
+{
+  "style_id": "smzdm_review",
+  "cover": 1,
+  "inline_range": [
+    6,
+    10
+  ],
+  "source_priority": [
+    "user_upload",
+    "library"
+  ],
+  "ai_generate_allowed": false,
+  "prompt_template": null,
+  "notes": [
+    "首图 1:1 或 4:3 实物图",
+    "禁止 AI 生成冒充实拍（合规与社区信任风险）",
+    "实拍图 6–10 张"
+  ]
+}

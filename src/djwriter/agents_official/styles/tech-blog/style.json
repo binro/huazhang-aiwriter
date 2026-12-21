@@ -1,0 +1,23 @@
+{
+  "id": "tech_blog",
+  "name": "技术博客体",
+  "version": "1.0",
+  "phase": 1,
+  "enabled": true,
+  "channels": [
+    "csdn",
+    "cnblogs",
+    "zhihu"
+  ],
+  "word_range": [
+    1500,
+    4000
+  ],
+  "title_formula": "技术栈 + 解决什么问题",
+  "deai_level": "light",
+  "deai_protect": [
+    "code_block",
+    "command",
+    "version_number"
+  ]
+}

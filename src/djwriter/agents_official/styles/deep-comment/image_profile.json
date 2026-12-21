@@ -1,0 +1,16 @@
+{
+  "style_id": "deep_comment",
+  "cover": 1,
+  "inline_range": [
+    2,
+    3
+  ],
+  "source_priority": [
+    "ai_generate"
+  ],
+  "ai_generate_allowed": true,
+  "prompt_template": "cover_generic",
+  "notes": [
+    "抽象概念配图，风格克制"
+  ]
+}

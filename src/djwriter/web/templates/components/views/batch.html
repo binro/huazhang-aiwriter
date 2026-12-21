@@ -1,0 +1,74 @@
+<div id="batch-view" class="view-content">
+<style>
+  .bat-wrap{padding:24px 28px;max-width:1200px;margin:0 auto}
+  .bat-head h1{font-size:22px;margin:0 0 4px}
+  .bat-head p{margin:0 0 18px;color:#8a94a6;font-size:13px}
+  .bat-form{display:flex;gap:10px;flex-wrap:wrap;align-items:center;border:1px solid #e3e8ef;border-radius:10px;padding:14px;background:#fff;margin-bottom:20px}
+  .bat-form input,.bat-form select{padding:9px 11px;border:1px solid #d8dee6;border-radius:8px;font-size:13.5px;outline:none;background:#fff}
+  .bat-form input:focus{border-color:#4f6ef7}
+  .bat-form .topic{flex:1;min-width:240px}
+  .bat-form .count{width:110px}
+  .bat-styles label{font-size:13px;display:inline-flex;gap:5px;align-items:center;border:1px solid #e3e8ef;border-radius:8px;padding:7px 12px;cursor:pointer;user-select:none;background:#fff}
+  .bat-styles input{accent-color:#4f6ef7}
+  .bat-form button{padding:9px 20px;border:none;border-radius:8px;background:#4f6ef7;color:#fff;cursor:pointer;font-size:13.5px}
+  .bat-batch{border:1px solid #e3e8ef;border-radius:10px;background:#fff;margin-bottom:16px;overflow:hidden}
+  .bat-batch-head{display:flex;align-items:center;gap:12px;padding:12px 16px;background:#f7f8fa;border-bottom:1px solid #eef1f4;flex-wrap:wrap}
+  .bat-batch-head .topic{font-weight:600;font-size:14px}
+  .bat-batch-head .meta{font-size:12px;color:#8a94a6}
+  .bat-progress{margin-left:auto;display:flex;align-items:center;gap:8px;font-size:12px;color:#555}
+  .bat-bar{width:140px;height:8px;background:#e8ecf0;border-radius:4px;overflow:hidden}
+  .bat-bar>i{display:block;height:100%;background:#4f6ef7}
+  .bat-status{font-size:11px;border-radius:10px;padding:2px 9px}
+  .bat-status.running{background:#eef1ff;color:#4f6ef7}
+  .bat-status.completed{background:#e8f7ee;color:#27ae60}
+  .bat-status.failed{background:#fdecea;color:#c0392b}
+  .bat-status.interrupted,.bat-status.all_failed{background:#f2f3f5;color:#8a94a6}
+  .bat-items{display:flex;flex-direction:column}
+  .bat-item{display:flex;align-items:center;gap:12px;padding:10px 16px;border-bottom:1px solid #f2f4f6;font-size:13px}
+  .bat-item:last-child{border-bottom:none}
+  .bat-item .idx{font-family:Consolas,monospace;color:#8a94a6;font-size:12px;width:26px}
+  .bat-item .ttl{font-weight:600;color:#222}
+  .bat-item .err{color:#c0392b;font-size:12px}
+  .bat-item .act{margin-left:auto;white-space:nowrap}
+  .bat-item .act button{border:1px solid #d8dee6;background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer;margin-left:6px}
+  .bat-item .act button:hover{border-color:#4f6ef7;color:#4f6ef7}
+  .bat-item .act button.picked{background:#4f6ef7;color:#fff;border-color:#4f6ef7}
+  .bat-empty{text-align:center;color:#a5aebc;padding:30px 0;font-size:13px}
+</style>
+  <div class="bat-wrap">
+    <div class="bat-head">
+      <h1>批量生成</h1>
+      <p>同一话题按勾选的文章风格并行生成（每风格一版），完成后择优收藏入库 <span style="opacity:.55;font-size:11px">build 20261103-M3</span></p>
+    </div>
+
+    <div class="bat-form">
+      <input class="topic" id="bat-topic" type="text" placeholder="生成话题（如：新能源汽车保险避坑指南）">
+      <select class="count" id="bat-count">
+        <option value="2">2 版</option>
+        <option value="3" selected>3 版</option>
+        <option value="4">4 版</option>
+        <option value="5">5 版</option>
+      </select>
+      <span class="bat-styles" id="bat-styles" style="display:inline-flex;gap:8px;flex-wrap:wrap;min-width:340px"><b style="font-size:12.5px;color:#8a94a6;align-self:center">风格加载中…</b></span>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#475569;cursor:pointer;user-select:none">
+        <input type="checkbox" id="bat-ai-image" style="width:15px;height:15px;accent-color:#4f6ef7;cursor:pointer">
+        AI配图
+      </label>
+      <select id="bat-image-count" disabled style="padding:8px;border:1px solid #d8dee6;border-radius:8px;font-size:13px;background:#fff">
+        <option value="1">1 张</option><option value="2">2 张</option><option value="3" selected>3 张</option><option value="4">4 张</option>
+      </select>
+      <label style="display:inline-flex;align-items:center;gap:6px;font-size:13px;color:#475569;cursor:pointer;user-select:none">
+        <input type="checkbox" id="bat-auto-deai" style="width:15px;height:15px;accent-color:#4f6ef7;cursor:pointer">
+        去AI味
+      </label>
+      <button id="bat-create">开始批量生成</button>
+      <script>
+      (function(){var c=document.getElementById('bat-ai-image'),s=document.getElementById('bat-image-count');
+      if(c&&s){c.addEventListener('change',function(){s.disabled=!c.checked;});}})();
+      </script>
+    </div>
+
+    <div id="bat-list"></div>
+    <div class="bat-empty" id="bat-empty" style="display:none">暂无批量任务</div>
+  </div>
+</div>

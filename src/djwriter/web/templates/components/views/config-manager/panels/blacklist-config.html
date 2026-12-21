@@ -1,0 +1,70 @@
+<div id="config-blacklist" class="config-panel">
+    <div class="config-header">
+        <div class="header-content">
+            <div>
+                <h2>内容合规</h2>
+                <p class="config-description">违禁类别规则 + 词库管理，生成后自动检测；配图提示词同步规避</p>
+            </div>
+        </div>
+    </div>
+    <style>
+      .bl-wrap{padding:4px 2px}
+      .bl-sec{border:1px solid var(--border-light,#e3e8ef);border-radius:10px;background:#fff;padding:16px;margin-bottom:16px}
+      .bl-sec h3{margin:0 0 12px;font-size:14.5px}
+      .bl-rules{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+      .bl-rules label{display:flex;gap:6px;align-items:center;border:1px solid #e3e8ef;border-radius:8px;padding:7px 12px;font-size:13px;cursor:pointer;background:#fafbfc}
+      .bl-rules input{accent-color:#4f6ef7;width:15px;height:15px}
+      .bl-row{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:10px}
+      .bl-row input[type=text],.bl-row select{padding:8px 10px;border:1px solid #d8dee6;border-radius:8px;font-size:13px;outline:none}
+      .bl-row input[type=text]{min-width:260px;flex:1}
+      .bl-btn{padding:8px 18px;border:none;border-radius:8px;background:#4f6ef7;color:#fff;cursor:pointer;font-size:13px}
+      .bl-btn.gray{background:#eef1f5;color:#475569}
+      .bl-btn:hover{opacity:.92}
+      .bl-table{width:100%;border-collapse:collapse;font-size:12.8px;max-height:420px;overflow:auto;display:block}
+      .bl-table thead,.bl-table tbody{display:table;width:100%}
+      .bl-table th{font-size:11px;color:#8a94a6;text-align:left;padding:8px 10px;border-bottom:1px solid #e3e8ef;position:sticky;top:0;background:#fff}
+      .bl-table td{padding:7px 10px;border-bottom:1px solid #f0f2f4}
+      .bl-del{border:1px solid #f0c4bd;background:#fff;color:#c0392b;border-radius:6px;padding:2px 9px;font-size:11.5px;cursor:pointer}
+      .bl-del:hover{background:#fdecea}
+      .bl-meta{font-size:11.5px;color:#8a94a6}
+      .bl-tabs{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0 10px}
+      .bl-tab{border:1px solid #d8dee6;background:#fff;border-radius:14px;padding:4px 13px;font-size:12px;cursor:pointer}
+      .bl-tab.on{background:#4f6ef7;color:#fff;border-color:#4f6ef7}
+      .bl-hint{font-size:11.5px;color:#a5aebc;line-height:1.8;margin-top:8px}
+    </style>
+    <div class="config-form bl-wrap">
+        <div class="bl-sec">
+            <h3>违禁类别规则</h3>
+            <div class="bl-rules" id="bl-rules"></div>
+            <div class="bl-rules" style="margin-top:10px">
+                <label><input type="checkbox" id="bl-autoreplace">生成后自动替换违禁词为 ××（关闭则只检测提示）</label>
+                <button class="bl-btn" id="bl-save-rules">保存规则</button>
+            </div>
+            <div class="bl-hint">规则同时作用于：文章正文检测（生成完成时）与 AI 配图提示词（规避相关画面元素）。</div>
+        </div>
+        <div class="bl-sec">
+            <h3>添加 / 导入违禁词</h3>
+            <div class="bl-row">
+                <input type="text" id="bl-add-word" placeholder="输入违禁词（可一次粘贴多个，用 、 或空格分隔）">
+                <select id="bl-add-cat"></select>
+                <button class="bl-btn" id="bl-add-btn">添加</button>
+            </div>
+            <div class="bl-row">
+                <input type="file" id="bl-import-file" accept=".md,.txt" style="font-size:12.5px">
+                <select id="bl-import-cat"></select>
+                <button class="bl-btn gray" id="bl-import-btn">导入文件</button>
+                <button class="bl-btn gray" id="bl-import-text-btn">导入下方粘贴内容</button>
+            </div>
+            <textarea id="bl-import-text" placeholder="也可直接粘贴 md/文本词库：# 开头的标题行会被识别为类别，其余行自动切词导入" style="width:100%;min-height:80px;padding:10px;border:1px solid #d8dee6;border-radius:8px;font-size:12.5px;box-sizing:border-box"></textarea>
+            <div class="bl-hint">md 格式示例：<code>## 涉政</code> 换行后每行一个词（或用顿号分隔多个词），标题会自动映射到对应类别；未知类别归入「自定义」。</div>
+        </div>
+        <div class="bl-sec">
+            <h3>词库（<span id="bl-count">0</span> 条）</h3>
+            <div class="bl-tabs" id="bl-tabs"></div>
+            <table class="bl-table">
+                <thead><tr><th style="width:45%">违禁词</th><th>类别</th><th>来源</th><th style="width:70px">操作</th></tr></thead>
+                <tbody id="bl-tbody"></tbody>
+            </table>
+        </div>
+    </div>
+</div>

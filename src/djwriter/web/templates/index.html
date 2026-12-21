@@ -1,0 +1,136 @@
+<!DOCTYPE html>  
+<html lang="zh-CN">  
+<head>  
+    <meta charset="UTF-8">  
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">  
+    <title>大鲸华章 - 智能内容创作平台</title>
+    <script>
+    (function(){
+      function bar(msg){
+        var b = document.getElementById('djhk-errbar');
+        if(!b){ b=document.createElement('div'); b.id='djhk-errbar';
+          b.style.cssText='position:fixed;top:0;left:0;right:0;z-index:99999;background:#c0392b;color:#fff;font:12px/1.6 Consolas,monospace;padding:6px 12px;white-space:pre-wrap;max-height:40vh;overflow:auto';
+          (document.body||document.documentElement).appendChild(b); }
+        b.textContent += msg + "\n";
+      }
+      window.addEventListener('error', function(e){ bar('JS错误: ' + e.message + ' @' + (e.filename||'') + ':' + (e.lineno||'')); }, true);
+      window.addEventListener('unhandledrejection', function(e){ bar('Promise错误: ' + ((e.reason && e.reason.message) || e.reason)); });
+    })();
+    </script>
+  
+      
+    <link rel="icon" href="/static/images/logo.png" />  
+      
+    <!-- 核心样式文件 -->  
+    <link rel="stylesheet" href="/static/css/main.css">  
+      
+    <!-- 主题样式文件 -->  
+    <link rel="stylesheet" href="/static/css/themes/light-theme.css">  
+    <link rel="stylesheet" href="/static/css/themes/dark-theme.css">  
+      
+    <!-- 组件样式文件 -->  
+    <link rel="stylesheet" href="/static/css/components/header.css">  
+    <link rel="stylesheet" href="/static/css/components/sidebar.css">  
+    <link rel="stylesheet" href="/static/css/components/footer.css">  
+    <link rel="stylesheet" href="/static/css/components/navigation.css">  
+    <link rel="stylesheet" href="/static/css/components/buttons.css">  
+    <link rel="stylesheet" href="/static/css/components/forms.css">  
+    <link rel="stylesheet" href="/static/css/components/notifications.css">  
+    <link rel="stylesheet" href="/static/css/components/modals.css">  
+    <link rel="stylesheet" href="/static/css/components/preview-panel.css">  
+    <link rel="stylesheet" href="/static/css/components/content-editor.css">  
+    
+    <link rel="stylesheet" href="/static/lib/grapesjs/css/grapes.min.css"> 
+    <link rel="stylesheet" href="/static/lib/grapesjs/css/grapesjs-preset-webpage.min.css">
+
+    <!-- 视图样式文件  -->  
+    <link rel="stylesheet" href="/static/css/views/shared-manager.css">  
+    <link rel="stylesheet" href="/static/css/views/creative-workshop.css">  
+    <link rel="stylesheet" href="/static/css/views/article-manager.css">  
+    <link rel="stylesheet" href="/static/css/views/template-manager.css">  
+    <link rel="stylesheet" href="/static/css/views/config-manager.css">  
+</head>  
+  
+<body class="window-mode-standard" data-window-mode="standard">  
+    <div class="app-container">  
+        <!-- 组件化的头部 -->  
+        {% include 'components/header.html' %}  
+          
+        <!-- 组件化的侧边栏 -->  
+        {% include 'components/sidebar.html' %}  
+          
+        <!-- 主体布局 -->  
+        <div class="app-main">  
+            <main class="content-area">  
+                <!-- 组件化的视图 -->  
+                {% include 'components/views/creative-workshop.html' %}  
+                {% include 'components/views/article-manager.html' %}  
+                {% include 'components/views/library.html' %}  
+                {% include 'components/views/scheduler.html' %}  
+                {% include 'components/views/batch.html' %}  
+                {% include 'components/views/radar.html' %}  
+                {% include 'components/views/paste.html' %}
+                {% include 'components/views/auto-publish.html' %}
+                {% include 'components/views/account.html' %}  
+                {% include 'components/views/dashboard.html' %}  
+                {% include 'components/views/template-manager.html' %}  
+                {% include 'components/views/config-manager/config-manager.html' %}
+            </main>  
+        </div>  
+          
+        <!-- 右侧面板 -->  
+        {% include 'components/preview-panel.html' %}  
+          
+        <!-- 组件化的底部 -->  
+        {% include 'components/footer.html' %}  
+    </div>  
+  
+    <!-- 脚本加载 -->
+    <script src="/static/lib/grapesjs/grapes.min.js?v={{version}}"></script>  
+    <script src="/static/lib/grapesjs/plugins/grapesjs-preset-webpage.min.js?v={{version}}"></script>
+    <script src="/static/js/image-designer.js?v={{version}}"></script>
+ 
+    <script src="/static/lib/marked/marked.min.js?v={{version}}"></script>
+    <script src="/static/js/markdown-renderer.js?v={{version}}"></script> 
+    <script src="/static/lib/monaco/vs/loader.js?v={{version}}"></script>  
+    <script src="/static/js/dialog.js?v={{version}}"></script>
+    <script src="/static/js/preview-panel.js?v={{version}}"></script>
+    <script src="/static/js/update-checker.js?v={{version}}"></script>
+    <script src="/static/js/footer-marquee.js?v={{version}}"></script>  
+    <script src="/static/js/main.js?v={{version}}"></script>  
+    <script src="/static/js/progress-manager.js?v={{version}}"></script> 
+    <script src="/static/js/creative-workshop.js?v=m5"></script> 
+    <script src="/static/js/article-manager.js?v={{version}}"></script>  
+    <script src="/static/js/library.js?v=m14"></script>  
+    <script src="/static/js/scheduler.js?v=m2"></script>  
+    <script src="/static/js/batch.js?v=m3"></script>  
+    <script src="/static/js/radar.js?v=m4"></script>  
+    <script src="/static/js/paste.js?v=m6"></script>
+    <script src="/static/js/account.js?v=m5b2"></script>  
+    <script src="/static/js/dashboard.js?v=m9"></script>  
+    <script src="/static/js/blacklist.js?v=m5"></script>  
+    <script src="/static/js/style-filters.js?v=m6"></script>  
+    <script src="/static/js/unattended.js?v=m5"></script>  
+    <script src="/static/js/template-manager.js?v={{version}}"></script>  
+    <script src="/static/js/content-editor.js?v={{version}}"></script>  
+    <script src="/static/js/config-manager.js?v={{version}}"></script>  
+    <script src="/static/js/theme-manager.js?v={{version}}"></script>  
+    <script src="/static/js/window-modes.js?v={{version}}"></script>  
+    <script src="/static/js/license-ui.js?v={{version}}-u8"></script>
+    <script src="/static/js/feedback-ui.js?v={{version}}"></script>
+    <script src="/static/js/updater-ui.js?v={{version}}"></script>
+<!-- DJ_WINDOW_OPEN_GUARD -->
+<script>
+(function () {
+  var origOpen = window.open;
+  window.open = function (url, name, feats) {
+    try {
+      var u = new URL(url, location.origin);
+      if (u.origin === location.origin) { location.href = u.href; return null; }
+    } catch (e) {}
+    return origOpen ? origOpen.apply(window, arguments) : null;
+  };
+})();
+</script>
+</body>  
+</html>

@@ -1,0 +1,19 @@
+{
+  "id": "deep_comment",
+  "name": "深度评论体",
+  "version": "1.0",
+  "phase": 2,
+  "enabled": false,
+  "channels": [
+    "wechat",
+    "zhihu",
+    "toutiao"
+  ],
+  "word_range": [
+    2000,
+    4000
+  ],
+  "title_formula": "观点式标题（判断句，而非事件复述）",
+  "deai_level": "light",
+  "deai_protect": []
+}

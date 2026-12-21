@@ -1,0 +1,111 @@
+<div id="config-agent-config" class="config-panel">
+<style>
+  .ag-wrap{padding:24px 28px;max-width:1150px;margin:0 auto}
+  .ag-head h1{font-size:22px;margin:0 0 4px}
+  .ag-head p{margin:0 0 16px;color:#8a94a6;font-size:13px}
+  .ag-bar{display:flex;gap:10px;align-items:center;margin-bottom:16px;flex-wrap:wrap}
+  .ag-bar .tip{font-size:12px;color:#8a94a6}
+  .ag-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(310px,1fr));gap:14px}
+  .ag-card{border:1px solid #e3e8ef;border-radius:10px;background:#fff;padding:16px 18px;display:flex;flex-direction:column;gap:8px}
+  .ag-card .top{display:flex;align-items:center;gap:10px}
+  .ag-card .avatar{width:38px;height:38px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:17px;color:#fff;font-weight:700;background:#4f6ef7}
+  .ag-card .name{font-weight:700;font-size:14.5px}
+  .ag-card .cap{font-size:11px;color:#8a94a6}
+  .ag-pill{margin-left:auto;font-size:11px;border-radius:10px;padding:2px 10px}
+  .ag-pill.ok{background:#e8f7ee;color:#27ae60}
+  .ag-pill.no{background:#f2f3f5;color:#8a94a6}
+  .ag-pill.p2{background:#fff4e5;color:#b26a00}
+  .ag-card .meta{font-size:11.5px;color:#b0b8c4}
+  .ag-card .ops{display:flex;gap:8px;margin-top:2px;flex-wrap:wrap}
+  .ag-card .ops button{border:none;border-radius:7px;padding:7px 13px;font-size:12.5px;cursor:pointer}
+  .ag-btn-view{background:#eef2ff;color:#4f6ef7;border:1px solid #dbe3ff}
+  .ag-btn-gen{background:#27ae60;color:#fff}
+  .ag-btn-del{background:#f2f3f5;color:#d5304f}
+  .ag-toggle{margin-left:auto;display:inline-flex;align-items:center;gap:6px;font-size:11.5px;color:#8a94a6;cursor:pointer;user-select:none}
+  .ag-base{border:1px dashed #d8dee6;border-radius:10px;background:#fafbfc;padding:12px 16px;margin-bottom:16px}
+  .ag-base b{font-size:13px;color:#475569}
+  .ag-base .chips{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+  .ag-base .chip{font-size:12px;border:1px solid #e3e8ef;border-radius:8px;padding:5px 11px;background:#fff;cursor:pointer}
+  .ag-base .chip:hover{border-color:#4f6ef7;color:#4f6ef7}
+  .ag-modal{position:fixed;inset:0;background:rgba(15,23,42,.45);display:none;z-index:300;align-items:center;justify-content:center}
+  .ag-modal.show{display:flex}
+  .ag-dialog{background:#fff;border-radius:12px;width:min(880px,92vw);max-height:86vh;display:flex;flex-direction:column;overflow:hidden}
+  .ag-dialog .hd{display:flex;align-items:center;gap:10px;padding:14px 18px;border-bottom:1px solid #eef0f4}
+  .ag-dialog .hd b{font-size:15px}
+  .ag-dialog .hd .x{margin-left:auto;border:none;background:#f2f3f5;border-radius:7px;padding:6px 12px;cursor:pointer}
+  .ag-dialog .tabs{display:flex;gap:6px;padding:10px 18px 0;flex-wrap:wrap}
+  .ag-dialog .tabs button{border:1px solid #e3e8ef;background:#fff;border-radius:7px;padding:6px 12px;font-size:12px;cursor:pointer}
+  .ag-dialog .tabs button.on{background:#4f6ef7;color:#fff;border-color:#4f6ef7}
+  .ag-dialog .bd{padding:14px 18px;overflow:auto;flex:1}
+  .ag-dialog pre{white-space:pre-wrap;word-break:break-word;background:#f8f9fb;border:1px solid #eef0f4;border-radius:8px;padding:12px;font-size:12px;line-height:1.7;margin:0}
+  .ag-gen-box{border:1px dashed #d8dee6;border-radius:10px;padding:12px 16px;margin:0 0 16px;background:#fafbfc}
+  .ag-gen-box .row{display:flex;gap:10px;margin-top:8px;flex-wrap:wrap}
+  .ag-gen-box input{flex:1;min-width:260px;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px;font-size:13px}
+  .ag-gen-result{margin-top:10px;font-size:12.5px;color:#475569;line-height:1.8;white-space:pre-wrap;max-height:300px;overflow:auto;background:#fff;border:1px solid #eef0f4;border-radius:8px;padding:12px;display:none}
+</style>
+  <div class="ag-wrap">
+    <div class="ag-head">
+      <h1>Agent 配置</h1>
+    </div>
+
+    <div class="ag-gen-box">
+      <b style="font-size:13px;color:#475569">Skill 测试生成</b>
+      <div class="row">
+        <select id="ag-gen-agent" style="padding:9px 12px;border:1px solid #d8dee6;border-radius:8px;font-size:13px"><option value="">加载 Agent 中…</option></select>
+        <input id="ag-gen-topic" type="text" placeholder="输入测试话题，如：收1.98万误转账被起诉，好人为何没换来好报">
+        <button id="ag-gen-run" class="ag-btn-gen" style="border:none">生成</button>
+      </div>
+      <div class="ag-gen-result" id="ag-gen-result"></div>
+    </div>
+
+    <div class="ag-bar">
+      <button id="ag-new" class="ag-btn-gen" style="border:none;border-radius:7px;padding:8px 18px">＋ 新建 Skill</button>
+    </div>
+
+    <div class="ag-base" id="ag-base-box" style="display:none"><b>底座能力（base/）</b><div class="chips"><span class="hint">加载中…</span></div></div>
+
+    <div class="ag-grid" id="ag-grid"><div class="ag-pill no">加载中…</div></div>
+  </div>
+
+  <div class="ag-modal" id="ag-new-modal">
+    <div class="ag-dialog">
+      <div class="hd"><b>新建 Skill（写作风格 Agent）</b><button class="x" id="ag-new-close">关闭</button></div>
+      <div class="bd">
+        <div style="display:flex;flex-direction:column;gap:10px;font-size:13px">
+          <label>名称（必填）<input id="ag-n-name" type="text" placeholder="如：汽车测评体" style="width:100%;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px"></label>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <label style="flex:1;min-width:200px">ID（英文，留空自动生成）<input id="ag-n-id" type="text" placeholder="auto_car_review" style="width:100%;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px"></label>
+            <label style="flex:1;min-width:200px">去AI味档位
+              <select id="ag-n-deai" style="width:100%;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px">
+                <option value="medium">medium（默认）</option><option value="light">light</option><option value="deep">deep</option><option value="off">off</option>
+              </select>
+            </label>
+          </div>
+          <div>
+            <b style="font-size:12px;color:#475569">主发渠道</b>
+            <div id="ag-n-chans" style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px"></div>
+          </div>
+          <div style="display:flex;gap:10px;flex-wrap:wrap">
+            <label>篇幅下限<input id="ag-n-wmin" type="number" value="1000" style="width:110px;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px"></label>
+            <label>篇幅上限<input id="ag-n-wmax" type="number" value="2000" style="width:110px;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px"></label>
+            <label style="flex:1;min-width:200px">标题公式（可选）<input id="ag-n-formula" type="text" placeholder="具体细节/数字 + 冲突或悬念" style="width:100%;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px"></label>
+          </div>
+          <label>人设 / system prompt（必填）<textarea id="ag-n-sp" rows="6" placeholder="你是……领域的资深作者。文字特点：……" style="width:100%;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px;font-family:inherit"></textarea></label>
+          <label>任务模板（可留空=使用通用模板，变量：{topic} {references} {materials} {word_min} {word_max}）<textarea id="ag-n-tt" rows="5" style="width:100%;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px;font-family:inherit"></textarea></label>
+          <div><button id="ag-n-save" class="ag-btn-gen" style="border:none;border-radius:8px;padding:10px 22px">创建</button>
+          <span id="ag-n-msg" style="font-size:12px;color:#8a94a6;margin-left:10px"></span></div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="ag-modal" id="ag-modal">
+    <div class="ag-dialog">
+      <div class="hd"><b id="ag-dlg-title">Agent 详情</b><button class="x" id="ag-dlg-close">关闭</button></div>
+      <div class="tabs" id="ag-dlg-tabs"></div>
+      <div class="bd"><pre id="ag-dlg-body"></pre></div>
+    </div>
+  </div>
+
+<script src="/static/js/agent-config.js"></script>
+</div>

@@ -1,0 +1,59 @@
+<div id="radar-view" class="view-content">
+<style>
+  .rad-wrap{padding:24px 28px;max-width:1240px;margin:0 auto}
+  .rad-head{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .rad-head h1{font-size:22px;margin:0}
+  .rad-head .sub{color:#8a94a6;font-size:12.5px}
+  .rad-head button{margin-left:auto}
+  .rad-bar{display:flex;gap:8px;flex-wrap:wrap;margin:14px 0}
+  .rad-tab{border:1px solid #d8dee6;background:#fff;border-radius:16px;padding:5px 14px;font-size:12.5px;cursor:pointer}
+  .rad-tab.on{background:#4f6ef7;color:#fff;border-color:#4f6ef7}
+  .rad-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:14px}
+  .rad-card{border:1px solid #e3e8ef;border-radius:10px;background:#fff;padding:12px 14px}
+  .rad-card h3{margin:0 0 8px;font-size:14px;display:flex;align-items:center;gap:8px}
+  .rad-card .src{font-size:10.5px;color:#8a94a6;font-weight:400;border:1px solid #e3e8ef;border-radius:8px;padding:1px 7px}
+  .rad-item{display:flex;gap:8px;padding:5px 0;font-size:12.5px;border-bottom:1px dashed #f0f2f4;cursor:pointer;align-items:baseline}
+  .rad-item:hover{color:#4f6ef7}
+  .rad-item:last-child{border-bottom:none}
+  .rk{min-width:20px;height:18px;border-radius:4px;background:#eef1f5;color:#8a94a6;font-size:10.5px;display:inline-flex;align-items:center;justify-content:center;font-weight:600}
+  .rk.t1{background:#fdecea;color:#e74c3c}.rk.t2{background:#fef5e7;color:#e67e22}.rk.t3{background:#fef9e7;color:#b7950b}
+  .rad-item .ht{color:#b0b8c4;font-size:10.5px;white-space:nowrap}
+  .rad-item .rad-use{margin-left:auto;background:#eef2ff;color:#4f6ef7;border:none;border-radius:5px;padding:2px 8px;font-size:10.5px;cursor:pointer;white-space:nowrap}
+  .rad-item .rad-use:hover{background:#4f6ef7;color:#fff}
+  .rad-err{color:#c0392b;font-size:11.5px;padding:6px 0}
+  .btn{padding:8px 18px;border:none;border-radius:8px;background:#4f6ef7;color:#fff;cursor:pointer;font-size:13px}
+  .btn.gray{background:#eef1f5;color:#555}
+  /* 智能选题 */
+  .sug-zone{margin-top:26px;border-top:1px solid #eef1f4;padding-top:18px}
+  .sug-head{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .sug-head h2{font-size:17px;margin:0}
+  .sug-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(360px,1fr));gap:12px}
+  .sug-card{border:1px solid #e3e8ef;border-left:3px solid #4f6ef7;border-radius:8px;background:#fff;padding:12px 14px}
+  .sug-card .t{font-weight:600;font-size:14px;display:flex;gap:8px;align-items:center}
+  .sug-card .score{margin-left:auto;font-size:11px;background:#eef1ff;color:#4f6ef7;border-radius:10px;padding:1px 8px}
+  .sug-card .a{font-size:12.5px;color:#333;margin:6px 0 4px}
+  .sug-card .w{font-size:11.5px;color:#8a94a6;line-height:1.6}
+  .sug-card .pf{font-size:11px;color:#27ae60;margin-top:6px}
+  .sug-card .ops{margin-top:8px;display:flex;gap:8px}
+  .sug-card .ops button{border:1px solid #d8dee6;background:#fff;border-radius:6px;padding:3px 10px;font-size:12px;cursor:pointer}
+  .sug-card .ops button:hover{border-color:#4f6ef7;color:#4f6ef7}
+</style>
+  <div class="rad-wrap">
+    <div class="rad-head">
+      <h1>热点雷达</h1>
+      <span class="sub" id="rad-time">多平台热榜聚合 · 10分钟缓存</span>
+      <button class="btn gray" id="rad-refresh">↻ 刷新</button>
+    </div>
+    <div class="rad-bar" id="rad-tabs"></div>
+    <div class="rad-grid" id="rad-grid"></div>
+
+    <div class="sug-zone">
+      <div class="sug-head">
+        <h2>智能选题</h2>
+        <span class="sub">热点 × 您的素材库 → AI 建议</span>
+        <button class="btn" id="sug-go">生成选题建议</button>
+      </div>
+      <div class="sug-grid" id="sug-grid"></div>
+    </div>
+  </div>
+</div>

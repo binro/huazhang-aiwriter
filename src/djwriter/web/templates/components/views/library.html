@@ -1,0 +1,84 @@
+<div id="library-view" class="view-content">
+<style>
+  .lib-wrap{padding:24px 28px;max-width:1200px;margin:0 auto}
+  .lib-head h1{font-size:22px;margin:0 0 4px}
+  .lib-head p{margin:0 0 18px;color:#8a94a6;font-size:13px}
+  .lib-toolbar{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-bottom:16px}
+  .lib-search{flex:1;min-width:260px;display:flex}
+  .lib-search input{flex:1;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px;font-size:14px;outline:none}
+  .lib-search input:focus{border-color:#4f6ef7}
+  .lib-search button{margin-left:8px;padding:9px 16px;border:none;border-radius:8px;background:#4f6ef7;color:#fff;cursor:pointer}
+  .lib-chip{padding:7px 14px;border:1px solid #d8dee6;border-radius:20px;background:#fff;cursor:pointer;font-size:13px}
+  .lib-chip:hover{border-color:#4f6ef7}
+  .lib-chip.active{background:#4f6ef7;color:#fff;border-color:#4f6ef7}
+  .lib-select{padding:8px 10px;border:1px solid #d8dee6;border-radius:8px;font-size:13px;background:#fff}
+  .lib-list{display:flex;flex-direction:column;gap:10px}
+  .lib-item{display:flex;align-items:center;gap:12px;padding:12px 14px;border:1px solid #e3e8ef;border-radius:10px;background:#fff}
+  .lib-title{font-size:14.5px;font-weight:600;color:#222}
+  .lib-meta{font-size:12px;color:#8a94a6;margin-top:3px}
+  .lib-snip{font-size:12.5px;color:#555;margin-top:4px;line-height:1.5;word-break:break-all}
+  .lib-star{cursor:pointer;font-size:18px;background:none;border:none;color:#f5b301}
+  .lib-star.off{color:#c9d0da}
+  .lib-badge{font-size:11px;background:#eef1ff;color:#4f6ef7;border-radius:10px;padding:2px 8px;margin-left:8px;font-weight:400}
+  .lib-del{margin-left:auto;background:none;border:1px solid #e3e8ef;border-radius:6px;padding:4px 10px;cursor:pointer;color:#888;font-size:12px;white-space:nowrap}
+  .lib-del:hover{border-color:#4f6ef7;color:#4f6ef7}
+  .lib-sec-title{font-size:16px;font-weight:700;margin:26px 0 12px}
+  .lib-form{display:flex;flex-direction:column;gap:8px;border:1px solid #e3e8ef;border-radius:10px;padding:14px;background:#fff;margin-bottom:16px}
+  .lib-form input,.lib-form textarea{padding:9px 11px;border:1px solid #d8dee6;border-radius:8px;font-size:13.5px;font-family:inherit;outline:none}
+  .lib-form input:focus,.lib-form textarea:focus{border-color:#4f6ef7}
+  .lib-form textarea{min-height:90px;resize:vertical}
+  .lib-form .row{display:flex;gap:8px}
+  .lib-form .row input{flex:1}
+  .lib-form button{align-self:flex-end;padding:8px 18px;border:none;border-radius:8px;background:#4f6ef7;color:#fff;cursor:pointer}
+  .lib-empty{text-align:center;color:#a5aebc;padding:30px 0;font-size:13px}
+</style>
+  <div class="lib-wrap">
+    <div class="lib-head">
+      <h1>素材文库</h1>
+      <p>文章全文检索 · 收藏夹 · 分类管理 · 素材收藏 <span style="opacity:.55;font-size:11px">build 20261103-M1d</span></p>
+    </div>
+
+    <div class="lib-toolbar">
+      <div class="lib-search">
+        <input id="lib-q" type="text" placeholder="搜索文章全文（标题/正文关键词，2 字以上）…">
+        <button id="lib-search-btn">搜索</button>
+      </div>
+      <button class="lib-chip active" data-tab="favorites" id="lib-tab-fav">★ 已收藏</button>
+      <button class="lib-chip" data-tab="all" id="lib-tab-all">全部文章</button>
+      <select class="lib-select" id="lib-cat"><option value="">全部分类</option></select>
+      <button class="lib-chip" id="lib-reindex" title="扫描文章目录，重建全文索引">重建索引</button>
+    </div>
+
+    <div class="lib-toolbar" id="folder-bar">
+      <span style="font-size:13px;font-weight:700">📁 文件夹：</span>
+      <span id="folder-chips" style="display:flex;gap:6px;flex-wrap:wrap;align-items:center"></span>
+      <input id="folder-new-name" type="text" placeholder="新文件夹名" style="width:110px;padding:3px 8px;border:1px solid #e5e6eb;border-radius:6px;font-size:12px">
+      <button class="lib-chip" id="folder-add">新建文件夹</button>
+      <label class="lib-chip" id="folder-upload-label" style="cursor:pointer">⬆ 上传素材到选中文件夹
+        <input id="folder-upload" type="file" accept=".md,.markdown,.txt" multiple style="display:none">
+      </label>
+    </div>
+
+    <div class="lib-tabs" style="display:flex;gap:8px;margin:14px 0 12px">
+      <button class="lib-chip active" data-libtab="articles">📄 收藏文章</button>
+      <button class="lib-chip" data-libtab="materials">🧩 素材片段</button>
+    </div>
+    <div id="lib-tab-articles">
+    <div class="lib-list" id="lib-articles"></div>
+    </div>
+
+    <div id="lib-tab-materials" style="display:none">
+
+    <div class="lib-sec-title">素材库</div>
+    <div class="lib-form">
+      <div class="row">
+        <input id="mat-title" type="text" placeholder="素材标题（可选）">
+        <input id="mat-tags" type="text" placeholder="标签（逗号分隔，可选）">
+      </div>
+      <textarea id="mat-content" placeholder="粘贴素材内容：金句、案例、选题灵感、爆款开头…"></textarea>
+      <button id="mat-add">保存素材</button>
+    </div>
+    <div class="lib-list" id="mat-list"></div>
+    </div>
+  </div>
+</div>

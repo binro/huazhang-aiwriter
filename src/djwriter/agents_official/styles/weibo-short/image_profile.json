@@ -1,0 +1,19 @@
+{
+  "style_id": "weibo_short",
+  "cover": 0,
+  "inline_range": [
+    1,
+    3
+  ],
+  "source_priority": [
+    "ai_generate",
+    "library"
+  ],
+  "ai_generate_allowed": true,
+  "prompt_template": "cover_generic",
+  "notes": [
+    "单图优先，多图容易折叠",
+    "微博长图规格 800×2000",
+    "配图关键内容压进 1000×400 安全区"
+  ]
+}

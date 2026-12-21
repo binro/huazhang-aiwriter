@@ -1,0 +1,19 @@
+﻿[project]
+name = "djwriter"
+version = "2.3.1"
+description = "大鲸华章 · 内容创作平台"
+authors = [{ name = "大鲸华章" }]
+requires-python = ">=3.10,<3.13"
+dependencies = ["crewai>=0.102.0,<1.0.0"]
+
+[project.scripts]
+djwriter = "djwriter.main:run"
+run_crew = "djwriter.main:run"
+train = "djwriter.main:train"
+replay = "djwriter.main:replay"
+test = "djwriter.main:test"
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+

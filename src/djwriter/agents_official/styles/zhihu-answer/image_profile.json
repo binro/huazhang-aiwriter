@@ -1,0 +1,18 @@
+{
+  "style_id": "zhihu_answer",
+  "cover": 0,
+  "inline_range": [
+    2,
+    4
+  ],
+  "source_priority": [
+    "ai_diagram",
+    "chart"
+  ],
+  "ai_generate_allowed": true,
+  "prompt_template": "tech_diagram",
+  "notes": [
+    "结构图、对比表比照片类更吃香",
+    "知乎文章封面 690×280 由渠道裁剪流水线产出"
+  ]
+}

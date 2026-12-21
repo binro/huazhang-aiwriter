@@ -1,0 +1,18 @@
+{
+  "style_id": "tech_blog",
+  "cover": 0,
+  "inline_range": [
+    3,
+    8
+  ],
+  "source_priority": [
+    "real_screenshot",
+    "ai_diagram"
+  ],
+  "ai_generate_allowed": true,
+  "prompt_template": "tech_diagram",
+  "notes": [
+    "代码/命令必须真实截图，AI 图只用于架构示意",
+    "CSDN 封面自动取正文第一张图，封面图需放正文最前"
+  ]
+}

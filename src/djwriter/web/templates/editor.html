@@ -1,0 +1,245 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>文章编辑器 - 大鲸华章</title>
+    <link rel="stylesheet" href="/static/lib/vditor/index.css">
+    <style>
+        * { box-sizing: border-box; }
+        body { margin: 0; font-family: "Microsoft YaHei", sans-serif; background: #f5f6fa; display: flex; flex-direction: column; height: 100vh; }
+        .ed-topbar { display: flex; align-items: center; gap: 12px; padding: 10px 16px; background: #fff; border-bottom: 1px solid #e5e6eb; flex-shrink: 0; }
+        .ed-topbar .title { font-size: 15px; font-weight: 700; color: #1d2129; max-width: 40%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ed-topbar .path { font-size: 12px; color: #86909c; flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+        .ed-btn { padding: 6px 14px; border: none; border-radius: 6px; cursor: pointer; font-size: 13px; }
+        .ed-btn.primary { background: #1a73e8; color: #fff; }
+        .ed-btn.ghost { background: #f2f3f5; color: #4e5969; }
+        .ed-btn:disabled { opacity: .5; cursor: not-allowed; }
+        .ed-main { flex: 1; overflow: hidden; display: flex; }
+        .vditor-wrap { flex: 1 1 55%; min-width: 0; padding: 0 8px 0 16px; }
+        #vditor { height: 100%; }
+        .preview-wrap { flex: 1 1 45%; min-width: 0; border-left: 1px solid #e5e6eb; background: #fff; overflow-y: auto; padding: 18px 20px; }
+        .preview-wrap .pv-title { font-size: 12px; color: #86909c; margin: 0 0 10px 0; }
+        .pv-body { font-size: 15px; }
+        @media (max-width: 1000px) { .preview-wrap { display: none; } }
+        /* AI 对话面板 */
+        .ai-panel { flex-shrink: 0; background: #fff; border-top: 2px solid #1a73e8; box-shadow: 0 -2px 10px rgba(0,0,0,.05); }
+        .ai-head { display: flex; align-items: center; gap: 10px; padding: 8px 16px; cursor: pointer; user-select: none; }
+        .ai-head .dot { width: 8px; height: 8px; border-radius: 50%; background: #1a73e8; }
+        .ai-head b { font-size: 13px; color: #1d2129; }
+        .ai-head .hint { font-size: 12px; color: #86909c; }
+        .ai-head .toggle { margin-left: auto; font-size: 12px; color: #86909c; }
+        .ai-body { padding: 0 16px 12px; }
+        .ai-msgs { max-height: 150px; overflow-y: auto; margin-bottom: 10px; display: none; }
+        .ai-msgs.show { display: block; }
+        .ai-msg { padding: 6px 10px; border-radius: 8px; margin-bottom: 6px; font-size: 13px; line-height: 1.5; max-width: 92%; }
+        .ai-msg.user { background: #e8f0fe; color: #1a73e8; margin-left: auto; text-align: right; }
+        .ai-msg.bot { background: #f2f3f5; color: #1d2129; }
+        .ai-msg.bot.ok { background: #e8f7ee; color: #0a7d34; }
+        .ai-input-row { display: flex; gap: 10px; }
+        .ai-input { flex: 1; padding: 9px 12px; border: 1px solid #e5e6eb; border-radius: 8px; font-size: 13px; resize: none; height: 44px; font-family: inherit; }
+        .ai-input:focus { outline: none; border-color: #1a73e8; }
+        .ai-send { padding: 0 22px; border: none; border-radius: 8px; background: #1a73e8; color: #fff; font-size: 13px; cursor: pointer; }
+        .ai-send:disabled { opacity: .5; cursor: wait; }
+        .ai-quick { display: flex; gap: 8px; margin-top: 8px; flex-wrap: wrap; }
+        .ai-quick span { padding: 3px 10px; background: #f2f3f5; border-radius: 12px; font-size: 12px; color: #4e5969; cursor: pointer; }
+        .ai-quick span:hover { background: #e8f0fe; color: #1a73e8; }
+    </style>
+</head>
+<body>
+    <div class="ed-topbar">
+        <span class="title" id="edTitle">…</span>
+        <span class="path" id="edPath"></span>
+        <button class="ed-btn ghost" onclick="location.href='/'">返回工作台</button>
+        <button class="ed-btn primary" id="btnSave" onclick="edSave()">保存</button>
+    </div>
+    <div class="ed-main">
+        <div class="vditor-wrap"><div id="vditor"></div></div>
+        <div class="preview-wrap"><p class="pv-title">📱 公众号排版预览（实时）</p><div class="pv-body" id="pvBody"></div></div>
+    </div>
+    <div class="ai-panel">
+            <div class="ai-head" onclick="toggleAI()">
+                <span class="dot"></span><b>AI 编辑助手</b>
+                <span class="hint">输入指令优化文章 / 选中文字后可局部改写</span>
+                <span class="toggle" id="aiToggle">收起 ▾</span>
+            </div>
+            <div class="ai-body" id="aiBody">
+                <div class="ai-msgs" id="aiMsgs"></div>
+                <div class="ai-input-row">
+                    <textarea class="ai-input" id="aiInput" placeholder="例如：把第二段改得更口语化 / 给文章加一个开头金句 / 全文压缩到800字"></textarea>
+                    <button class="ai-send" id="aiSend" onclick="aiSend()">发送</button>
+                </div>
+                <div class="ai-quick">
+                    <span onclick="aiQuick('全文语言更流畅自然，消除AI味')">消除AI味</span>
+                    <span onclick="aiQuick('给文章开头加一句抓人的金句')">开头加金句</span>
+                    <span onclick="aiQuick('把全文压缩到800字左右，保留核心观点')">压缩到800字</span>
+                    <span onclick="aiQuick('检查错别字和语病并修正')">纠错</span>
+                </div>
+            </div>
+        </div>
+
+    <script src="/static/lib/vditor/index.min.js"></script>
+    <script src="/static/lib/marked/marked.min.js"></script>
+    <script>
+        const params = new URLSearchParams(location.search);
+        const edPath = params.get('path') || '';
+        document.getElementById('edPath').textContent = edPath;
+        const fn = edPath.split(/[\\/]/).pop() || '文章';
+        document.getElementById('edTitle').textContent = fn.replace(/\.[^.]+$/, '');
+        document.title = fn + ' - 编辑器';
+
+        let vd;
+        window.vd = null;  // 全局暴露（测试/调试用）
+        window.addEventListener('load', async () => {
+            let content = '';
+            try {
+                const r = await fetch('/api/articles/content?path=' + encodeURIComponent(edPath));
+                if (r.ok) content = await r.text();
+            } catch (e) { content = '# 加载失败\n\n' + e; }
+            window.vd = vd = new Vditor('vditor', {
+                value: content,
+                mode: 'wysiwyg',
+                height: '100%',
+                placeholder: '开始编辑文章…',
+                cache: { enable: false },
+                toolbar: [
+                    'headings', 'bold', 'italic', 'strike', '|',
+                    'list', 'ordered-list', 'check', 'quote', '|',
+                    'upload', 'link', 'table', 'code', '|',
+                    'undo', 'redo', '|', 'export',
+                ],
+                upload: {
+                    url: '/api/editor/upload',
+                    fieldName: 'file',
+                    success(editor, res) {
+                        const d = typeof res === 'string' ? JSON.parse(res) : res;
+                        if (d.url) vd.insertValue(`![图片](${d.url})\n`);
+                    },
+                    error(msg) { alert('图片上传失败: ' + msg); },
+                },
+                after() {
+                    // Vditor 就绪后绑定实时预览
+                    setTimeout(() => { if (window.vdBindPreview) window.vdBindPreview(); }, 300);
+                },
+            });
+        });
+            // 实时预览（公众号排版样式）
+            const pvStyle = {
+                p: "margin:0 0 16px 0; font-size:15px; line-height:1.75; color:#3f3f3f; letter-spacing:0.5px;",
+                h1: "margin:28px 0 18px 0; font-size:20px; font-weight:700; color:#222; padding-left:10px; border-left:4px solid #1a73e8; line-height:1.4;",
+                h2: "margin:24px 0 16px 0; font-size:18px; font-weight:700; color:#222; padding-left:10px; border-left:4px solid #1a73e8; line-height:1.4;",
+                h3: "margin:20px 0 14px 0; font-size:16px; font-weight:700; color:#333;",
+                blockquote: "margin:16px 0; padding:10px 14px; background:#f5f7fa; border-left:3px solid #1a73e8; color:#666; font-size:14px;",
+                li: "margin:0 0 8px 0; font-size:15px; line-height:1.75; color:#3f3f3f;",
+                code: "background:#f5f7fa; padding:2px 6px; border-radius:3px; font-family:Consolas,monospace; font-size:13px; color:#c7254e;",
+                pre: "background:#f5f7fa; padding:12px; border-radius:6px; overflow-x:auto; font-size:13px;",
+                strong: "color:#1a73e8; font-weight:700;",
+                hr: "border:none; border-top:1px solid #e5e6eb; margin:24px 0;",
+                img: "max-width:100%; border-radius:4px; margin:8px 0;",
+            };
+            function renderPreview() {
+                if (!window.vd) return;
+                const md = window.vd.getValue();
+                const mk = window.marked ? (window.marked.parse || window.marked.marked && window.marked.marked.parse) : null;
+                let html = mk ? mk(md) : '';
+                for (const [tag, st] of Object.entries(pvStyle)) {
+                    html = html.replace(new RegExp('<' + tag + '(\\s[^>]*)?>', 'g'), '<' + tag + ' style="' + st + '">');
+                }
+                document.getElementById('pvBody').innerHTML = html;
+            }
+            let pvTimer = null;
+                        // 轮询兜底：确保预览始终同步（渲染开销极低）
+            setInterval(() => { try { renderPreview(); } catch (e) {} }, 1200);
+window.vdBindPreview = function() {
+                window.vd.on('input', () => { clearTimeout(pvTimer); pvTimer = setTimeout(renderPreview, 350); });
+                renderPreview();
+            };
+
+        async function edSave() {
+            const btn = document.getElementById('btnSave');
+            btn.disabled = true; btn.textContent = '保存中…';
+            try {
+                const r = await fetch('/api/editor/save', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ path: edPath, content: vd.getValue() }),
+                });
+                const d = await r.json();
+                btn.textContent = d.status === 'success' ? '已保存 ' + d.saved_at : '保存失败';
+            } catch (e) { btn.textContent = '保存失败'; }
+            setTimeout(() => { btn.textContent = '保存'; btn.disabled = false; }, 2500);
+        }
+
+        function toggleAI() {
+            const b = document.getElementById('aiBody');
+            const t = document.getElementById('aiToggle');
+            const hidden = b.style.display === 'none';
+            b.style.display = hidden ? '' : 'none';
+            t.textContent = hidden ? '收起 ▾' : '展开 ▸';
+        }
+
+        function aiMsg(text, cls) {
+            const box = document.getElementById('aiMsgs');
+            box.classList.add('show');
+            const d = document.createElement('div');
+            d.className = 'ai-msg ' + cls;
+            d.textContent = text;
+            box.appendChild(d);
+            box.scrollTop = box.scrollHeight;
+        }
+
+        function aiQuick(t) { document.getElementById('aiInput').value = t; aiSend(); }
+
+        async function aiSend() {
+            const input = document.getElementById('aiInput');
+            const btn = document.getElementById('aiSend');
+            const instruction = input.value.trim();
+            if (!instruction || !vd) return;
+            input.value = '';
+            aiMsg(instruction, 'user');
+            btn.disabled = true; btn.textContent = '思考中…';
+            aiMsg('AI 正在处理，约 10-30 秒…', 'bot');
+            // 选区改写 or 全文
+            const sel = vd.getSelection ? vd.getSelection() : null;
+            const selText = (sel && typeof sel === 'string') ? sel.trim() : '';
+            const mode = selText ? 'selection' : 'full';
+            try {
+                const r = await fetch('/api/editor/ai', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        path: edPath, instruction, mode, selected_text: selText,
+                        context_before: '', context_after: '',
+                    }),
+                });
+                const d = await r.json();
+                if (r.ok && d.status === 'success') {
+                    if (d.mode === 'selection') {
+                        const cur = vd.getValue();
+                        if (selText && cur.includes(selText)) {
+                            vd.setValue(cur.replace(selText, d.new_text));
+                            aiMsg('已改写选中片段并应用到编辑器（Ctrl+Z 可撤销）', 'bot ok');
+                        } else {
+                            vd.insertValue('\n' + d.new_text + '\n');
+                            aiMsg('已将改写片段插入编辑器', 'bot ok');
+                        }
+                    } else {
+                        vd.setValue(d.new_md);
+                        aiMsg('已按指令优化全文并应用到编辑器（Ctrl+Z 可撤销）', 'bot ok');
+                    }
+                } else {
+                    aiMsg('AI 处理失败: ' + (d.detail || r.status), 'bot');
+                }
+            } catch (e) {
+                aiMsg('请求异常: ' + e, 'bot');
+            }
+            btn.disabled = false; btn.textContent = '发送';
+        }
+
+        // 快捷键：Ctrl+S 保存
+        document.addEventListener('keydown', (e) => {
+            if ((e.ctrlKey || e.metaKey) && e.key === 's') { e.preventDefault(); edSave(); }
+        });
+    </script>
+</body>
+</html>

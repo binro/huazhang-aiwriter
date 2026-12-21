@@ -1,0 +1,17 @@
+{
+  "id": "weibo_short",
+  "name": "微博短文体",
+  "version": "1.0",
+  "phase": 1,
+  "enabled": true,
+  "channels": [
+    "weibo"
+  ],
+  "word_range": [
+    100,
+    300
+  ],
+  "title_formula": "无独立标题；首句 ≤20 字抛出最反直觉/最有冲突的一点",
+  "deai_level": "strong",
+  "deai_protect": []
+}

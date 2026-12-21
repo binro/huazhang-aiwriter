@@ -1,0 +1,121 @@
+<div id="auto-publish-view" class="view-content">
+<style>
+  .ap-wrap{padding:24px 28px;max-width:1150px;margin:0 auto}
+  .ap-head h1{font-size:22px;margin:0 0 4px}
+  .ap-head p{margin:0 0 16px;color:#8a94a6;font-size:13px}
+  .ap-card{border:1px solid #e3e8ef;border-radius:12px;background:#fff;padding:18px 20px;margin-bottom:18px}
+  .ap-card h3{margin:0 0 12px;font-size:15px}
+  .ap-label{font-size:13px;color:#475569;margin:12px 0 6px;font-weight:700}
+  .ap-opts{display:flex;gap:8px;flex-wrap:wrap}
+  .ap-opt{border:1px solid #d8dee6;background:#fff;border-radius:9px;padding:8px 16px;font-size:13px;cursor:pointer;user-select:none}
+  .ap-opt.on{background:#4f6ef7;color:#fff;border-color:#4f6ef7}
+  .ap-opt:disabled{opacity:.55;cursor:not-allowed}
+  .ap-opt .pf-ok{color:#27ae60}.ap-opt.on .pf-ok{color:#d9ffea}
+  .ap-input{width:100%;padding:9px 12px;border:1px solid #d8dee6;border-radius:8px;font-size:13px;box-sizing:border-box}
+  .ap-btn{border:none;border-radius:9px;padding:10px 22px;font-size:13.5px;cursor:pointer;background:#4f6ef7;color:#fff;font-weight:700}
+  .ap-btn.gray{background:#eef2ff;color:#4f6ef7}
+  .ap-btn:disabled{opacity:.6}
+  .ap-scan{font-size:12.5px;color:#475569;margin-top:8px;line-height:1.8}
+  .ap-scan b{color:#4f6ef7}
+  .ap-task{border:1px solid #e3e8ef;border-radius:10px;background:#fff;padding:14px 18px;margin-bottom:12px}
+  .ap-task .t1{display:flex;align-items:center;gap:10px}
+  .ap-status{font-size:11px;border-radius:10px;padding:2px 10px;background:#eef2ff;color:#4f6ef7}
+  .ap-status.paused{background:#f2f3f5;color:#8a94a6}
+  .ap-status.done{background:#e8f7ee;color:#27ae60}
+  .ap-task .t1 b{font-size:14.5px}
+  .ap-task .src{font-size:12px;color:#8a94a6;margin-left:auto}
+  .ap-task .ops{margin-left:auto;display:flex;gap:12px;font-size:12.5px}
+  .ap-task .ops a{cursor:pointer;color:#4f6ef7}
+  .ap-task .ops a.del{color:#d5304f}
+  .ap-task .t2{font-size:12px;color:#64748b;margin:8px 0 6px}
+  .ap-prog{height:6px;background:#eef0f4;border-radius:4px;overflow:hidden}
+  .ap-prog i{display:block;height:100%;background:#4f6ef7;border-radius:4px}
+  .ap-rep{border:1px solid #e3e8ef;border-radius:12px;background:#fff;overflow:hidden}
+  .ap-rep .sum{padding:12px 18px;font-size:13px;border-bottom:1px solid #eef0f4}
+  .ap-rep .list{max-height:300px;overflow-y:auto}
+  .ap-rep .row{display:flex;gap:10px;align-items:center;padding:9px 18px;border-bottom:1px dashed #f1f3f6;font-size:12.5px}
+  .ap-rep .ts{color:#8a94a6;width:110px;flex:0 0 auto}
+  .ap-rep .st{width:52px;flex:0 0 auto;font-weight:700}
+  .ap-rep .st.s{color:#27ae60}.ap-rep .st.f{color:#d5304f}
+  .ap-rep .fl{flex:1;color:#334155}
+  .ap-rep .pf{color:#4f6ef7;flex:0 0 auto}
+  .ap-rep .dt{color:#8a94a6;flex:0 0 auto;max-width:280px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .ap-sec-title{font-size:14px;font-weight:700;color:#334155;margin:18px 0 10px}
+</style>
+  <div class="ap-wrap">
+    <div class="ap-head">
+      <h1>自动发布</h1>
+      <p>本地文件夹 / 文章管理勾选内容，按节奏自动分发到各平台</p>
+    </div>
+
+    <div class="ap-card">
+      <h3>新建发布任务</h3>
+      <div class="ap-label">任务名称</div>
+      <input class="ap-input" id="ap-name" placeholder="如：小红书好物周更">
+      <div class="ap-label">① 内容源（二选一）</div>
+      <div class="ap-opts">
+        <button type="button" class="ap-opt on" data-src="folder">📁 本地文件夹</button>
+        <button type="button" class="ap-opt" data-src="selection">📄 文章管理勾选</button>
+      </div>
+      <div id="ap-src-folder">
+        <div style="margin-top:8px;display:flex;gap:8px;align-items:center"><input class="ap-input" id="ap-dir" placeholder="选择或填写本地文件夹完整路径，如 D:\内容库\种草稿" style="flex:1"><button class="ap-btn gray" id="ap-browse-btn" style="padding:8px 14px;white-space:nowrap">📁 选择文件夹</button></div>
+        <div style="margin-top:8px"><button class="ap-btn gray" id="ap-scan-btn" style="padding:7px 16px">扫描并预览</button></div>
+        <div class="ap-scan" id="ap-scan-result"></div>
+      </div>
+      <div id="ap-src-selection" style="display:none;margin-top:8px">
+        <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px">
+          <button class="ap-btn gray" id="ap-arts-btn" style="padding:8px 16px">📄 选择文章（从文章管理勾选）</button>
+          <span class="ap-scan" style="margin:0">已选 <b id="ap-sel-count">0</b> 篇</span>
+        </div>
+        <div class="ap-scan" id="ap-sel-hint">点「选择文章」从文章管理已有文章中勾选；任务执行时按勾选清单取文。</div>
+      </div>
+    </div>
+      <div class="ap-label">② 配图</div>
+      <div class="ap-opts">
+        <button type="button" class="ap-opt on" data-cov="ai">✓ AI 配图（无封面图的文章走母图流水线）</button>
+        <button type="button" class="ap-opt" data-cov="embedded">仅用文件内嵌图 / 素材库</button>
+      </div>
+      <div class="ap-label">③ 发布平台（需先在「账户管理」登录）</div>
+      <div class="ap-opts" id="ap-platforms">加载中…</div>
+      <div class="ap-label">④ 发布节奏</div>
+      <div class="ap-opts" id="ap-sched-opts">
+        <button type="button" class="ap-opt" data-st="once">一次</button>
+        <button type="button" class="ap-opt on" data-st="cycle">周期</button>
+      </div>
+      <div id="ap-sched-extra" style="margin-top:10px;font-size:12.5px;color:#64748b"></div>
+      <div class="ap-label">取文顺序</div>
+      <div class="ap-opts">
+        <button type="button" class="ap-opt on" data-po="random">随机抽取</button>
+        <button type="button" class="ap-opt" data-po="name">按文件名顺序</button>
+      </div>
+      <div style="margin-top:14px;display:flex;gap:12px;align-items:center">
+        <button class="ap-btn" id="ap-create">创建任务</button>
+        <span style="font-size:12.5px;color:#8a94a6">全渠道成功的文件加时间戳移入「已发布」目录；部分失败不归档、标记待重试</span>
+      </div>
+    </div>
+
+    <div class="ap-sec-title">任务列表</div>
+    <div id="ap-tasks"></div>
+
+    <div class="ap-sec-title">执行情况简报 · 仅显示近 7 天</div>
+    <div class="ap-rep">
+      <div class="sum" id="ap-rep-sum">加载中…</div>
+      <div class="list" id="ap-rep-list"></div>
+    </div>
+
+  <div id="ap-arts-modal" style="display:none;position:fixed;inset:0;background:rgba(15,23,42,.45);z-index:95000;align-items:center;justify-content:center">
+    <div style="background:#fff;border-radius:14px;width:640px;max-width:92vw;max-height:82vh;display:flex;flex-direction:column;box-shadow:0 20px 60px rgba(0,0,0,.3)">
+      <div style="display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid #eef0f4">
+        <b style="font-size:15px">选择文章（文章管理）</b>
+        <input id="ap-arts-search" placeholder="🔍 搜索标题" style="margin-left:auto;padding:7px 10px;border:1px solid #d8dee6;border-radius:8px;font-size:13px;width:200px">
+        <button class="ap-btn gray" id="ap-arts-close" style="padding:7px 12px">关闭</button>
+      </div>
+      <div id="ap-arts-list" style="flex:1;overflow-y:auto;padding:8px 20px"></div>
+      <div style="display:flex;align-items:center;gap:12px;padding:14px 20px;border-top:1px solid #eef0f4">
+        <span style="font-size:13px;color:#475569">已选 <b id="ap-arts-count">0</b> 篇</span>
+        <button class="ap-btn" id="ap-arts-confirm" style="margin-left:auto;padding:8px 22px">确定</button>
+      </div>
+    </div>
+  </div>
+<script src="/static/js/auto-publish.js"></script>
+</div>

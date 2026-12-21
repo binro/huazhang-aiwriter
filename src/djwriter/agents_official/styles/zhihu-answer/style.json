@@ -1,0 +1,18 @@
+{
+  "id": "zhihu_answer",
+  "name": "知乎专业回答体",
+  "version": "1.0",
+  "phase": 1,
+  "enabled": true,
+  "channels": [
+    "zhihu",
+    "cnblogs"
+  ],
+  "word_range": [
+    1500,
+    3000
+  ],
+  "title_formula": "知乎无独立标题，以问题本身为准；开头结论句承担标题职能",
+  "deai_level": "light",
+  "deai_protect": []
+}

@@ -1,0 +1,89 @@
+<div id="dashboard-view" class="view-content">
+<style>
+  .dsh-wrap{padding:24px 28px;max-width:1200px;margin:0 auto}
+  .dsh-head h1{font-size:22px;margin:0 0 4px}
+  .dsh-head p{margin:0 0 18px;color:#8a94a6;font-size:12.5px}
+  .dsh-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:14px;margin-bottom:20px}
+  .dsh-card{border:1px solid #e3e8ef;border-radius:10px;background:#fff;padding:16px 18px}
+  .dsh-card .v{font-size:26px;font-weight:700;color:#2c3e50}
+  .dsh-card .v small{font-size:13px;font-weight:400;color:#8a94a6}
+  .dsh-card .k{font-size:12.5px;color:#8a94a6;margin-top:2px}
+  .dsh-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:900px){.dsh-grid{grid-template-columns:1fr}}
+  .dsh-panel{border:1px solid #e3e8ef;border-radius:10px;background:#fff;padding:16px 18px}
+  .lic-card{border:1px solid #e3e8ef;border-radius:10px;background:linear-gradient(135deg,#f8faff,#fff);padding:16px 18px;margin-bottom:20px;display:flex;gap:26px;flex-wrap:wrap;align-items:center}
+  .lic-card .item{font-size:13px;color:#4e5969}
+  .lic-card .item b{display:block;font-size:14px;color:#1d2129;margin-top:2px}
+  .lic-card .item .ok{color:#0a7d34;font-weight:700}
+  .lic-card .item .no{color:#d5304f;font-weight:700}
+  .dsh-panel h3{margin:0 0 12px;font-size:14.5px}
+  .bar-row{display:flex;align-items:center;gap:10px;margin:7px 0;font-size:12px}
+  .bar-row .d{width:44px;color:#8a94a6}
+  .bar-row .bar{flex:1;height:14px;background:#f0f2f5;border-radius:7px;overflow:hidden}
+  .bar-row .bar i{display:block;height:100%;background:linear-gradient(90deg,#4f6ef7,#7c8ff8)}
+  .bar-row .n{width:26px;text-align:right;color:#555}
+  .dsh-table{width:100%;font-size:12.5px;border-collapse:collapse}
+  .dsh-table td{padding:6px 4px;border-bottom:1px dashed #f0f2f4}
+  .dsh-table tr:last-child td{border-bottom:none}
+  .pill{font-size:11px;border-radius:9px;padding:1px 9px}
+  .pill.g{background:#e8f7ee;color:#27ae60}.pill.r{background:#fdecea;color:#c0392b}.pill.n{background:#f2f3f5;color:#8a94a6}
+  .donut{width:92px;height:92px;border-radius:50%;margin:4px auto;display:flex;align-items:center;justify-content:center}
+  .donut b{width:58px;height:58px;border-radius:50%;background:#fff;display:flex;align-items:center;justify-content:center;font-size:15px}
+  .dsh-empty{color:#a5aebc;font-size:12.5px;padding:8px 0}
+</style>
+  <div class="dsh-wrap">
+    <div class="dsh-head">
+      <h1>数据看板</h1>
+      <p id="dsh-time">创作全景：素材库 · 批量 · 定时任务 · 发布</p>
+    </div>
+    <div class="dsh-cards" id="dsh-cards"></div>
+    <div class="lic-card" id="licCard" style="display:none">
+      <div class="item">授权状态<b id="licState" class="ok">检查中…</b></div>
+      <div class="item">密钥<b id="licKeyV" style="font-family:Consolas">-</b></div>
+      <div class="item">有效期至<b id="licExp">-</b></div>
+      <div class="item">机器码<b id="licMid" style="font-family:Consolas">-</b></div>
+      <div class="item" id="licMsgItem" style="display:none">备注<b id="licMsg">-</b></div>
+    </div>
+    <div class="dsh-grid">
+      <div class="dsh-panel">
+        <h3>近 7 天产出</h3>
+        <div id="dsh-bars"></div>
+      </div>
+      <div class="dsh-panel">
+        <h3>质量与成功率</h3>
+        <div id="dsh-quality"></div>
+      </div>
+      <div class="dsh-panel">
+        <h3>任务近况（无人值守 · 定时）</h3>
+        <div id="dsh-sched"></div>
+      </div>
+      <div class="dsh-panel">
+        <h3>最近发布记录</h3>
+        <div id="dsh-pub"></div>
+      </div>
+      <div class="dsh-panel">
+        <h3>AI 引擎消耗</h3>
+        <div id="dsh-llm"></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+(async function loadLicenseInfo() {
+  try {
+    const r = await (await fetch('/api/license/info')).json();
+    const card = document.getElementById('licCard');
+    if (!card) return;
+    card.style.display = 'flex';
+    const st = document.getElementById('licState');
+    if (r.licensed === true) { st.textContent = '✓ 已授权'; st.className = 'ok'; }
+    else if (r.licensed === 'checking') { st.textContent = '验证中…'; st.className = ''; }
+    else { st.textContent = '未授权'; st.className = 'no'; }
+    document.getElementById('licKeyV').textContent = r.key || '-';
+    document.getElementById('licExp').textContent = r.expire_at ? r.expire_at.slice(0, 10) : '-';
+    document.getElementById('licMid').textContent = r.machine_id.slice(0, 18) + '…';
+    if (r.msg) { document.getElementById('licMsgItem').style.display = ''; document.getElementById('licMsg').textContent = r.msg; }
+  } catch (e) { /* 静默 */ }
+})();
+</script>

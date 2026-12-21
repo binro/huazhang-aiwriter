@@ -1,0 +1,17 @@
+{
+  "style_id": "news_flash",
+  "cover": 1,
+  "inline_range": [
+    1,
+    2
+  ],
+  "source_priority": [
+    "library",
+    "ai_generate"
+  ],
+  "ai_generate_allowed": true,
+  "prompt_template": "cover_generic",
+  "notes": [
+    "快讯类配图少而准，避免拖慢发布时效"
+  ]
+}

@@ -1,0 +1,21 @@
+{
+  "id": "smzdm_review",
+  "name": "好物测评体",
+  "version": "1.0",
+  "phase": 2,
+  "enabled": false,
+  "channels": [
+    "smzdm",
+    "xiaohongshu"
+  ],
+  "word_range": [
+    1000,
+    2000
+  ],
+  "title_formula": "产品 + 一句话真实结论",
+  "deai_level": "medium",
+  "deai_protect": [
+    "spec_table",
+    "price"
+  ]
+}

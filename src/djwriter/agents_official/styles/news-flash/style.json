@@ -1,0 +1,19 @@
+{
+  "id": "news_flash",
+  "name": "资讯快评体",
+  "version": "1.0",
+  "phase": 1,
+  "enabled": true,
+  "channels": [
+    "toutiao",
+    "baijia",
+    "weibo"
+  ],
+  "word_range": [
+    800,
+    1500
+  ],
+  "title_formula": "事件 + 锐评钩子",
+  "deai_level": "medium",
+  "deai_protect": []
+}
